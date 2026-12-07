@@ -1,17 +1,14 @@
 /* ============================================================
    TinkRex 8051 — styles
-   A plain, light page in the spirit of the team's Google Site.
-   Colours and sizing live in the tokens below.
+   Plain, light page in the spirit of the team's Google Site.
+   Change the tokens below to restyle the whole page.
    ============================================================ */
 
 :root {
   --text: #202124;
   --muted: #5f6368;
-  --line: #e2e2e2;
-  --bg: #ffffff;
   --link: #1a73e8;
-  --link-dark: #174ea6;
-  --max: 860px;
+  --page: 760px;
 }
 
 * { box-sizing: border-box; }
@@ -20,20 +17,42 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: #fff;
   color: var(--text);
   font-family: 'Roboto', Arial, Helvetica, sans-serif;
   font-size: 17px;
-  line-height: 1.7;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
-.wrap {
-  max-width: var(--max);
+.page {
+  max-width: var(--page);
   margin: 0 auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding: 56px 24px 72px;
 }
+
+.school {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 5vw, 38px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+h2 {
+  margin: 40px 0 10px;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+p { margin: 0 0 14px; }
 
 a {
   color: var(--link);
@@ -43,129 +62,23 @@ a {
 
 a:hover { text-decoration: underline; }
 
-a:focus-visible,
-.donate-link:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--link);
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline-offset: 2px;
 }
 
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 10;
-  padding: 10px 16px;
-  background: #fff;
-  color: var(--text);
-}
-
-.skip-link:focus { left: 12px; top: 12px; }
-
-/* ---- header ---- */
-.site-header {
-  background: #fff;
-  border-bottom: 1px solid var(--line);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  min-height: 64px;
-}
-
-.site-name {
-  color: var(--text);
-  font-size: 18px;
-  font-weight: 500;
-}
-
-.site-name:hover { color: #000; text-decoration: none; }
-
-/* ---- intro ---- */
-.intro {
-  padding-top: 56px;
-  padding-bottom: 8px;
-}
-
-.intro-kicker {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-size: 16px;
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(30px, 5.4vw, 42px);
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-}
-
-/* ---- content ---- */
-.content { padding-bottom: 72px; }
-
-.block { padding-top: 40px; }
-
-h2 {
-  margin: 0 0 14px;
-  font-size: 20px;
-  line-height: 1.4;
-  font-weight: 500;
-}
-
-p { margin: 0 0 16px; }
-
-.block p:last-child { margin-bottom: 0; }
-
-/* ---- lists ---- */
-.achievement-list,
-.newsletter-list,
-.social-list {
+.links {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.newsletter-list li { padding: 2px 0; }
+.links li { margin: 6px 0; }
 
-.newsletter-intro {
-  margin: 0 0 6px;
-  font-size: 20px;
-  font-weight: 500;
-}
+.lead-in { margin: 28px 0 8px; }
 
-/* ---- donate ---- */
-.donate-link {
-  display: inline-block;
-  margin-top: 2px;
-  padding: 10px 26px;
-  border-radius: 4px;
-  background: var(--link);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-}
+.email { margin-top: 8px; }
 
-.donate-link:hover {
-  background: var(--link-dark);
-  text-decoration: none;
-}
-
-/* ---- socials + email ---- */
-.social-list { margin-bottom: 26px; }
-
-.social-list li { padding: 3px 0; }
-
-.social-label { color: var(--text); }
-
-.email-label { margin: 0 0 2px; }
-
-.noscript { padding-bottom: 40px; color: var(--muted); }
-
-/* ---- small screens ---- */
-@media (max-width: 600px) {
-  .intro { padding-top: 36px; }
-  .block { padding-top: 32px; }
-  .content { padding-bottom: 52px; }
+@media (max-width: 520px) {
+  .page { padding: 36px 20px 56px; }
 }
